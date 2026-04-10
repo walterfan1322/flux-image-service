@@ -1,0 +1,13 @@
+services:
+  flux-image-service:
+    build: .
+    container_name: flux-image-service
+    restart: unless-stopped
+    gpus: all
+    ports:
+      - "127.0.0.1:18080:8000"
+    environment:
+      HF_TOKEN: ${HF_TOKEN}
+      FLUX_MODEL_ID: black-forest-labs/FLUX.1-dev
+    volumes:
+      - ./hf-cache:/root/.cache/huggingface
